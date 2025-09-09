@@ -1,0 +1,592 @@
+.roster-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  min-height: 100vh;
+  padding: 16px;
+  color: #f5f5f5;
+}
+
+.unified-view {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Modern styling for pages - A5 landscape aspect ratio */
+.print-page {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  color: #1a1a1a;
+  position: relative;
+  overflow: visible;
+  transition: box-shadow 0.2s ease;
+  width: 100%;
+  max-width: 800px;
+  min-height: 450px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.print-page:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.print-page-header {
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.print-page-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1a1a1a;
+  letter-spacing: -0.025em;
+}
+
+.print-unit-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.print-stat-block {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 3px;
+  padding: 4px 6px;
+  text-align: center;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+  flex: 0 0 auto;
+  min-width: 60px;
+}
+
+.print-stat-block:hover {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.print-stat-label {
+  font-weight: 600;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: #6c757d;
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+
+.print-stat-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.print-weapons {
+  margin-bottom: 20px;
+}
+
+.print-weapons h3,
+.print-abilities h3,
+.print-column h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.125rem;
+  color: #495057;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.print-weapons h3::before {
+  content: '⚔';
+  font-size: 1rem;
+}
+
+.print-abilities h3::before {
+  content: '✨';
+  font-size: 1rem;
+}
+
+.print-weapon {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.print-weapon:hover {
+  border-color: #007bff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.print-weapon-name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 8px;
+  color: #212529;
+}
+
+.print-weapon-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.print-weapon-stat {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  padding: 8px 4px;
+  text-align: center;
+  color: #495057;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.print-weapon-stat:hover {
+  background: #e9ecef;
+}
+
+.print-abilities {
+  flex: 1;
+}
+
+.print-abilities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.print-ability {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  margin-bottom: 3px;
+  padding: 4px;
+  font-size: 0.6rem;
+  line-height: 1.2;
+  transition: all 0.2s ease;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  overflow: visible;
+}
+
+.print-ability:hover {
+  border-color: #28a745;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.print-ability-name {
+  font-weight: 600;
+  font-size: 0.7rem;
+  margin-bottom: 3px;
+  color: #212529;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+.print-ability-text {
+  font-size: 0.6rem;
+  color: #6c757d;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.print-keywords {
+  border-top: 2px solid #f0f0f0;
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 0.8125rem;
+}
+
+.print-keywords strong {
+  color: #495057;
+  font-weight: 600;
+}
+
+.print-keywords span {
+  color: #6c757d;
+}
+
+.print-grouped-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  min-height: 300px;
+}
+
+.print-battle-tactics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex: 1;
+}
+
+.battle-tactic-column {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.print-column {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  overflow-y: auto;
+  transition: all 0.2s ease;
+}
+
+.print-column:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Unit page layout */
+.unit-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.print-content-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 6px;
+  flex: 1;
+  height: 100%;
+  align-items: start;
+}
+
+/* Dynamic page scaling levels */
+.page-scale-padding {
+  padding: 12px !important;
+}
+
+.page-scale-padding .print-ability {
+  margin-bottom: 2px !important;
+  padding: 3px !important;
+}
+
+.page-scale-padding .print-unit-stats {
+  margin-bottom: 4px !important;
+  padding: 4px !important;
+}
+
+.page-scale-font {
+  padding: 8px !important;
+  font-size: 0.55rem !important;
+}
+
+.page-scale-font .print-ability {
+  margin-bottom: 1px !important;
+  padding: 2px !important;
+}
+
+.page-scale-font .print-ability-name {
+  font-size: 0.6rem !important;
+}
+
+.page-scale-font .print-ability-text {
+  font-size: 0.5rem !important;
+}
+
+.page-scale-font .print-unit-stats {
+  margin-bottom: 3px !important;
+  padding: 3px !important;
+}
+
+.page-scale-font .print-stat-value {
+  font-size: 0.75rem !important;
+}
+
+.page-scale-minimal {
+  padding: 6px !important;
+  font-size: 0.5rem !important;
+}
+
+.page-scale-minimal .print-ability {
+  margin-bottom: 1px !important;
+  padding: 1px !important;
+}
+
+.page-scale-minimal .print-ability-name {
+  font-size: 0.55rem !important;
+  margin-bottom: 1px !important;
+}
+
+.page-scale-minimal .print-ability-text {
+  font-size: 0.45rem !important;
+  margin-bottom: 1px !important;
+}
+
+.page-scale-minimal .print-unit-stats {
+  margin-bottom: 2px !important;
+  padding: 2px !important;
+}
+
+.page-scale-minimal .print-stat-value {
+  font-size: 0.7rem !important;
+}
+
+.page-scale-minimal .print-page-title {
+  font-size: 0.9rem !important;
+}
+
+/* Keep the overflow indicator as fallback for extreme cases */
+.page-overflow {
+  border: 3px solid #ff0000 !important;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Weapons table styling */
+.print-weapons-compact {
+  margin-top: 0;
+  margin-bottom: 8px;
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+}
+
+.print-weapons-compact h3 {
+  margin: 0 0 4px 0;
+  font-size: 0.8rem;
+  color: #495057;
+  font-weight: 600;
+}
+
+.weapons-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.65rem;
+  margin-bottom: 4px;
+  column-span: none;
+}
+
+.weapons-table th,
+.weapons-table td {
+  border: 1px solid #dee2e6;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+.weapons-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  font-size: 0.6rem;
+  color: #495057;
+  text-transform: uppercase;
+}
+
+.weapons-table .weapon-name {
+  text-align: left;
+  font-weight: 600;
+  color: #212529;
+}
+
+.weapons-table .weapon-ability {
+  text-align: left;
+  font-style: italic;
+  color: #6c757d;
+  font-size: 0.6rem;
+  padding: 1px 4px;
+  background: #f8f9fa;
+}
+
+/* Remove compact layout styles - reverting to page-based layout */
+
+.roster-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.print-button {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border: none;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.print-button:hover {
+  background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 123, 255, 0.4);
+}
+
+/* Remove old styles - now using unified print layout */
+
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.5em;
+  color: #d4af37;
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+.retry-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  margin-left: 16px;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: #0056b3;
+}
+
+/* File Upload Styles */
+.file-upload-area {
+  border: 3px dashed #ccc;
+  border-radius: 12px;
+  padding: 60px 40px;
+  text-align: center;
+  margin: 40px auto;
+  max-width: 600px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.file-upload-area.drag-over {
+  border-color: #007bff;
+  background: rgba(0, 123, 255, 0.1);
+  transform: scale(1.02);
+}
+
+.upload-content h2 {
+  color: #f5f5f5;
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+}
+
+.upload-content p {
+  color: #ccc;
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-button {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.upload-button:hover {
+  background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 123, 255, 0.4);
+}
+
+/* Print Styles - Simple page breaks only */
+@media print {
+  @page {
+    size: A5 landscape;
+    margin: 10mm;
+  }
+  
+  .no-print {
+    display: none;
+  }
+  
+  .print-page {
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  
+  .print-page:last-child {
+    page-break-after: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .roster-container {
+    padding: 12px;
+  }
+  
+  .unified-view {
+    max-width: 100%;
+  }
+  
+  .print-page {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  
+  .print-page-title {
+    font-size: 1.25rem;
+  }
+  
+  .print-unit-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .print-weapon-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  
+  .print-grouped-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .print-abilities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .print-button {
+    padding: 10px 20px;
+    font-size: 0.8125rem;
+  }
+}

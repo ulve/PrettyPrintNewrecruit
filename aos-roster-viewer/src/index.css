@@ -1,0 +1,128 @@
+:root {
+  font-family: 'Georgia', serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+}
+
+/* Print styles for unit cards */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .unit-card {
+    background: white !important;
+    border: 1px solid #333 !important;
+    box-shadow: none !important;
+    color: black !important;
+    page-break-inside: avoid;
+    margin-bottom: 10px !important;
+  }
+  
+  .unit-card::before {
+    display: none !important;
+  }
+  
+  .unit-name {
+    color: black !important;
+    text-shadow: none !important;
+  }
+  
+  .unit-count {
+    background: #f0f0f0 !important;
+    color: black !important;
+    border: 1px solid #333 !important;
+  }
+  
+  .unit-stats {
+    background: #f9f9f9 !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .stat-label {
+    color: #333 !important;
+  }
+  
+  .stat-value {
+    color: black !important;
+  }
+  
+  .weapons-section h4,
+  .abilities-section h4 {
+    color: #333 !important;
+    border-bottom: 1px solid #666 !important;
+  }
+  
+  .weapon {
+    background: #f9f9f9 !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .weapon-name {
+    color: black !important;
+  }
+  
+  .weapon-stats span {
+    background: #e6e6e6 !important;
+    color: black !important;
+  }
+  
+  .weapon-ability {
+    color: #333 !important;
+  }
+  
+  .ability {
+    background: #f9f9f9 !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .ability-name {
+    color: black !important;
+  }
+  
+  .ability-timing {
+    color: #333 !important;
+  }
+  
+  .ability-declare,
+  .ability-effect {
+    color: #222 !important;
+  }
+  
+  .keywords {
+    border-top: 1px solid #666 !important;
+  }
+  
+  .keywords-label {
+    color: #333 !important;
+  }
+  
+  .keywords-list {
+    color: #222 !important;
+  }
+}
